@@ -1,0 +1,2 @@
+# Modu
+Modu is a remake of [Modmapper](https://github.com/mangled15/modmapper). The reason for that is because with [Modmapper](https://github.com/mangled15/modmapper) I put everything in one big `main.js` which makes it pretty messy so I decided that I'll remake it and organize things this time.
