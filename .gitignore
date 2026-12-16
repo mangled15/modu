@@ -1,2 +1,6 @@
 testing.js
+.gitignore
+node_modules
+
 *.dat
+
