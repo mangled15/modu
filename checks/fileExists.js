@@ -1,5 +1,4 @@
-import fs from 'node:fs'
-import {error} from '../logging/logging.js'
+import fs from 'node:fs/promises'
 /**
  * 
  * @param {string} filePath path to the file
@@ -7,9 +6,9 @@ import {error} from '../logging/logging.js'
  */
 export async function fileExists(filePath) {
     try {
-        await fs.promises.access(filePath);
+        await fs.access(filePath);
         return true;
-    } catch (err) {
+    } catch {
         return false;
     }
 }

@@ -14,10 +14,9 @@ if (args.includes("--verbose")) {
 
 /**
  * @param {string} name - Name of the difficulty file (Ex. ExpertPlusStandard.dat)
- * @returns {void} 
+ * @returns {void} void
 */
-
-export function setDifficulty(name) {
+export async function setDifficulty(name) {
     if (typeof name === null) {
         error(`>> setDifficulty(${name}) << | Name cannot be null`)
     } else if (verboseEnabled) {
@@ -31,12 +30,12 @@ export function setDifficulty(name) {
         ok(`setDifficulty(${name}) > if (typeof name != 'string') | Name is a string`)
     }
 
-    if (!fileExists(`./${name}`)) {
-        error(`${filePath} doesn't exist!`)
+    if (!await fileExists(`./${name}`)) {
+        error(`>> setDifficulty(${name}) << | ${name} cannot be found`)
         return;
     } else if (verboseEnabled) {
         ok(`setDifficulty(${name}) > if (!fileExists('./${name}')) | File exists`)
     }
 
-    console.log("yay")
+    ok(`${name} has been found`)
 }
