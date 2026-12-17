@@ -1,3 +1,5 @@
+import fs from 'node:fs/promises'
+
 import { ok, warning, error } from '../logging/logging.js'
 import { verbose } from '../logging/verbose.js'
 
@@ -11,6 +13,7 @@ let verboseEnabled = await verbose()
  * @returns {void} void
 */
 export async function setDifficulty(name) {
+    name = `./${name}`
     if (typeof name === null || typeof name === undefined || !name) {
         error(`>> setDifficulty(${name}) << | Name cannot be null/undefined`)
         return null
@@ -34,5 +37,16 @@ export async function setDifficulty(name) {
 
     ok(`${name} has been found`)
 
-    readDifficulty()
+    try {
+        await fs.writeFile(
+            './moduConfig.json',
+            JSON.stringify({
+                "difficulty": name
+            }, null, 2),
+            'utf8'
+        )
+    } catch (err) {
+        error("Cannot write to './moduConfig.json'")
+        error(`Full error:\n${err}`)
+    }
 }

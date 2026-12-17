@@ -4,4 +4,6 @@ import { fileExists } from './checks/fileExists.js'
 
 ok("Starting...")
 
-export * from './info/setDifficulty.js'
+// flow: setDifficulty > readDifficulty
+export * from './difficulty/setDifficulty.js'
+export * from './notes/editNote.js'
