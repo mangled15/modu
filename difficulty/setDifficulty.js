@@ -4,7 +4,6 @@ import { ok, warning, error } from '../logging/logging.js'
 import { verbose } from '../logging/verbose.js'
 
 import { fileExists } from '../checks/fileExists.js'
-import { readDifficulty } from './readDifficulty.js'
 
 let verboseEnabled = await verbose()
 
@@ -13,10 +12,10 @@ let verboseEnabled = await verbose()
  * @returns {void} void
 */
 export async function setDifficulty(name) {
-    name = `./${name}`
+    //name = `./${name}`
     if (typeof name === null || typeof name === undefined || !name) {
         error(`>> setDifficulty(${name}) << | Name cannot be null/undefined`)
-        return null
+        return null;
     } else if (verboseEnabled) {
         ok(`setDifficulty(${name}) > if (typeof name === null) | Name is not null`)
     }

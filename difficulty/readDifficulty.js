@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises'
+
 import { ok, warning, error } from '../logging/logging.js'
 import { verbose } from '../logging/verbose.js'
 import { fileExists } from '../checks/fileExists.js'
@@ -19,25 +20,27 @@ export async function readDifficulty() {
         return;
     }
 
-    console.log(datName, "datname")
-
     ok("Getting JSON data...")
+    let data
+    let json
     try {
-        const data = await fs.readFile(datName, 'utf8')
+        data = await fs.readFile(datName, 'utf8')
         if (verboseEnabled) {
-            ok(`${datname} has been read`)
+            ok(`${datName} has been read`)
         }
-    } catch {
-        error(`>> fs.readFileSync(${datName}) << | Cannot read file`)
+    } catch (err) {
+        error(`>> fs.readFile(${datName}) << | Cannot read file`)
+        error(`full error:\n${err}`)
     }
 
     try {
-        const json = JSON.parse(data)
+        json = await JSON.parse(data)
         if (verboseEnabled) {
             ok(`${datName} has been parsed`)
         }
-    } catch {
+    } catch (err) {
         error(`>> JSON.parse(data) << | Cannot parse data`)
+        error(`full error:\n${err}`)
         return;
     }
 
