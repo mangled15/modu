@@ -16,25 +16,45 @@ export function writeToDiff() {
         return;
     }
 
+    // reading info.dat and getting song name
     let songName
+    let infoJSON
     try {
         const info = fs.readFileSync('./info.dat')
-        const info_json = JSON.parse(info)
-        songName = info_json._songName
+        infoJSON = JSON.parse(info)
+        songName = infoJSON._songName
     } catch (err) {
         error("Cannot read/parse Info.dat")
         error(`Full error:\n ${err}`)
         return;
     }
 
+    // writing to the diff
+    const baseDir = `../OutputMaps/${songName}`
+
     const diffName = JSON.parse(fs.readFileSync('./moduConfig.json')).difficulty
     try {
-        fs.mkdirSync(`../OutputMaps/${songName}`, {recursive: true})
-        fs.writeFileSync(`../OutputMaps/${songName}/${diffName}`, fs.readFileSync('./moduCache.json'))
-        ok(`Succesfully wrote to ../OutputMaps/${songName}/${diffName}`)
+        fs.mkdirSync(baseDir, {recursive: true})
+        fs.writeFileSync(`${baseDir}/${diffName}`, fs.readFileSync('./moduCache.json'))
+        ok(`Succesfully wrote to ${baseDir}/${diffName}`)
     } catch (err) {
-        error("Cannot write to OutputMaps")
+        error(`Cannot write to ${baseDir} (diff)`)
         error(`Full error:\n${err}`)
         return;
+    }
+
+    // copying cover, song and bpm info
+    try {
+        const coverName = infoJSON._coverImageFilename
+        const songName = infoJSON._songFilename
+
+        fs.copyFileSync(coverName, `${baseDir}/${coverName}`),
+        fs.copyFileSync(songName, `${baseDir}/${songName}`)
+
+        fs.copyFileSync('./BPMInfo.dat', `${baseDir}/BPMInfo.dat`)
+
+    } catch (err) {
+        error(`Cannot write to ${baseDir} (cover/song/bpmInfo)`)
+        error(`Full error:\n${err}`)
     }
 }

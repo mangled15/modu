@@ -4,7 +4,7 @@
 export function verbose() {
     const args = process.argv.slice(2) // ChatGPT
     let verboseEnabled = false;
-    if (args.includes("--verbose")) {
+    if (args.includes("--yap")) {
         verboseEnabled = true;
         return verboseEnabled
     } // ChatGPT end

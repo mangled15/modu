@@ -14,7 +14,9 @@ let verboseEnabled = await verbose()
 */
 export function setDifficulty(name) {
     if (infoExists()) {
-        ok("Info.dat has been found")
+        if (verbose()) {
+            ok("Info.dat has been found")
+        }
     } else {
         error("Cannot find Info.dat (setDifficulty.js)")
         return;
@@ -41,7 +43,9 @@ export function setDifficulty(name) {
         ok(`setDifficulty(${name}) > if (!fileExists('./${name}')) | File exists`)
     }
 
-    ok(`${name} has been found`)
+    if (verbose()) {
+        ok(`${name} has been found`)
+    }
 
     try {
         fs.writeFileSync(

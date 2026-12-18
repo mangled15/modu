@@ -1,9 +1,12 @@
 import { ok, warning, error } from './logging/logging.js'
-import { infoExists } from './info/infoExists.js'
+import { verbose } from './logging/verbose.js'
 
-ok("Starting...")
+if (verbose()) {
+    ok("Starting...")
+}
 
 // info
+export * from './info/setInfo.js'
 export * from './difficulty/setDifficulty.js'
 
 // notes
