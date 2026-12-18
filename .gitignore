@@ -6,3 +6,6 @@ node_modules
 *.ogg
 *.jpg
 *.png
+
+!package.json
+!package-lock.json
