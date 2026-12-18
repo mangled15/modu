@@ -2,3 +2,7 @@ testing.js
 node_modules
 *.dat
 *.json
+*.egg
+*.ogg
+*.jpg
+*.png

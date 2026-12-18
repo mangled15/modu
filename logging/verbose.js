@@ -1,7 +1,7 @@
 /**
  * @returns {boolean}
  */
-export async function verbose() {
+export function verbose() {
     const args = process.argv.slice(2) // ChatGPT
     let verboseEnabled = false;
     if (args.includes("--verbose")) {

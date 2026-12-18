@@ -1,9 +1,10 @@
-import fs from 'node:fs/promises'
+import fs from 'node:fs'
 
 import { ok, warning, error } from '../logging/logging.js'
 import { verbose } from '../logging/verbose.js'
 
 import { fileExists } from '../checks/fileExists.js'
+import { infoExists } from '../info/infoExists.js'
 
 let verboseEnabled = await verbose()
 
@@ -11,8 +12,14 @@ let verboseEnabled = await verbose()
  * @param {string} name - Name of the difficulty file (Ex. ExpertPlusStandard.dat)
  * @returns {void} void
 */
-export async function setDifficulty(name) {
-    //name = `./${name}`
+export function setDifficulty(name) {
+    if (infoExists()) {
+        ok("Info.dat has been found")
+    } else {
+        error("Cannot find Info.dat (setDifficulty.js)")
+        return;
+    }
+
     if (typeof name === null || typeof name === undefined || !name) {
         error(`>> setDifficulty(${name}) << | Name cannot be null/undefined`)
         return null;
@@ -27,7 +34,7 @@ export async function setDifficulty(name) {
         ok(`setDifficulty(${name}) > if (typeof name != 'string') | Name is a string`)
     }
 
-    if (!await fileExists(`./${name}`)) {
+    if (!fileExists(`./${name}`)) {
         error(`>> setDifficulty(${name}) << | ${name} cannot be found`)
         return null;
     } else if (verboseEnabled) {
@@ -37,7 +44,7 @@ export async function setDifficulty(name) {
     ok(`${name} has been found`)
 
     try {
-        await fs.writeFile(
+        fs.writeFileSync(
             './moduConfig.json',
             JSON.stringify({
                 "difficulty": name
@@ -46,6 +53,17 @@ export async function setDifficulty(name) {
         )
     } catch (err) {
         error("Cannot write to './moduConfig.json'")
+        error(`Full error:\n${err}`)
+    }
+
+    try {
+        fs.writeFileSync(
+            './moduCache.json',
+            fs.readFileSync(name),
+            'utf8'
+        )
+    } catch (err) {
+        error("Cannot write to './moduCache.json'")
         error(`Full error:\n${err}`)
     }
 }

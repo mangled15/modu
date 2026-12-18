@@ -1,14 +1,15 @@
-import fs from 'node:fs/promises'
+import fs from 'node:fs'
 /**
  * 
  * @param {string} filePath path to the file
  * @returns {boolean} returns true if the file has been found and false if not.
  */
-export async function fileExists(filePath) {
+export function fileExists(filePath) {
     try {
-        await fs.access(filePath);
+        fs.accessSync(filePath);
         return true;
-    } catch {
+    } catch (err){
+        console.log(err)
         return false;
     }
 }

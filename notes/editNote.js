@@ -1,7 +1,7 @@
 import { readDifficulty } from '../difficulty/readDifficulty.js'
 import { ok, warning, error } from '../logging/logging.js'
 import { verbose } from '../logging/verbose.js'
-import { writeToDiff } from '../writing/writing.js'
+import { writeToCache } from '../writing/writing.js'
 
 
 /**
@@ -34,9 +34,9 @@ import { writeToDiff } from '../writing/writing.js'
  * @param {number} beat - the beat the note is on that you want to animate
  * @param {noteAnimationProperties} properties - how should the note behave?
  */
-export async function editNote(beat, properties) {
+export function editNote(beat, properties) {
     const verboseEnabled = verbose()
-    const json = await readDifficulty()
+    const json = readDifficulty()
 
     let colorNotes
 
@@ -52,5 +52,5 @@ export async function editNote(beat, properties) {
         }
     });
 
-    await writeToDiff(json)
+    writeToCache(json)
 }

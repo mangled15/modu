@@ -1,4 +1,4 @@
-import fs from 'node:fs/promises'
+import fs from 'node:fs'
 
 import { ok, warning, error } from '../logging/logging.js'
 import { verbose } from '../logging/verbose.js'
@@ -9,32 +9,34 @@ const verboseEnabled = verbose()
 /**
  * @returns {JSON} json of the difficulty .dat file
  */
-export async function readDifficulty() {
+export function readDifficulty() {
     let datName
     if (fileExists('./moduConfig.json')) {
-        let config = await fs.readFile('./moduConfig.json')
-        let config_json = await JSON.parse(config)
+        let config = fs.readFileSync('./moduConfig.json')
+        let config_json = JSON.parse(config)
         datName = config_json.difficulty
     } else {
         error("Cannot find moduConfig.json")
         return;
     }
 
-    ok("Getting JSON data...")
     let data
     let json
+
+    datName = './moduCache.json' // cursed?
     try {
-        data = await fs.readFile(datName, 'utf8')
+        data = fs.readFileSync(datName, 'utf8')
         if (verboseEnabled) {
             ok(`${datName} has been read`)
         }
     } catch (err) {
         error(`>> fs.readFile(${datName}) << | Cannot read file`)
         error(`full error:\n${err}`)
+        return;
     }
 
     try {
-        json = await JSON.parse(data)
+        json = JSON.parse(data)
         if (verboseEnabled) {
             ok(`${datName} has been parsed`)
         }
