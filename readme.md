@@ -6,3 +6,11 @@ Modu is a remake of [Modmapper](https://github.com/mangled15/modmapper). The rea
 - add more logging for --yap arg
 - test more for errors ig
 - make a modchart with modu
+- start making the wiki
+
+## Current features
+- editNote
+- editNotesInBetween
+- addLightEvent
+- editLightEvent
+- editLigtEventInBetween

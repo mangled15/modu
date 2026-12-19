@@ -31,8 +31,8 @@ import { writeToCache } from '../writing/writing.js'
 
 /**
  * Animates a note | Recommended to use with a for loop
- * @param {number} beat - the beat the note is on that you want to animate
- * @param {noteAnimationProperties} properties - how should the note behave?
+ * @param {number} beat - the beat of the note that you want to animate
+ * @param {noteAnimationProperties} properties - properties of the note
  */
 export function editNote(beat, properties) {
     const verboseEnabled = verbose()
