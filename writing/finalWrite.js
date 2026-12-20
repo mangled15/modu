@@ -5,6 +5,10 @@ import { ok, warning, error } from '../logging/logging.js'
 import { verbose } from '../logging/verbose.js'
 import {infoExists} from '../info/infoExists.js'
 
+/**
+ * (REQUIRED TO BE AT THE END) Writes your modchart to the difficulty file
+ * @returns {void}
+ */
 export function writeToDiff() {
     if (!fileExists('./moduCache.json')) {
         error("Cannot find moduCache.json")

@@ -16,7 +16,8 @@ import { writeToCache } from '../writing/writing.js'
 
 /**
  * Gets every light event between startBeat and endBeat and changes it properties. Docs: https://heck.aeroluna.dev/items/events/
- * @param {number} beat - the beat where the light event is going to be placed at
+ * @param {number} startBeat - the start beat (inclusive)
+ * @param {number} endBeat - the end beat (inclusive)
  * @param {lightEventProperties} properties - properties of the light event
  */
 export function editLightEventInBetween(startBeat, endBeat, properties) {

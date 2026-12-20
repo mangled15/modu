@@ -30,7 +30,7 @@ import { writeToCache } from '../writing/writing.js'
  */
 
 /**
- * Animates a note | Recommended to use with a for loop
+ * Animates a series of notes in between the giving start and end beat
  * @param {number} beat - the beat of the note that you want to animate
  * @param {noteAnimationProperties} properties - properties of the note
  */

@@ -38,7 +38,6 @@ export function editLightEvent(beat, properties) {
     }
 
     const newLightEvent = {
-        b: beat ?? 0,
         i: properties.type ?? 0,
         et: properties.eventLane ?? 0,
         f: properties.brightness ?? 1,

@@ -19,5 +19,11 @@ export * from './lighting/addLightEvent.js'
 export * from './lighting/editLightEvent.js'
 export * from './lighting/editLightEventInBetween.js'
 
+export * from './lighting/getLightEvent.js'
+export * from './lighting/getLightEventInBetween.js'
+
 // writing
 export * from './writing/finalWrite.js'
+
+// helper functions
+export * from './helper/helper.js'
