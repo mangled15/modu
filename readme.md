@@ -9,12 +9,17 @@ Modu is a remake of [Modmapper](https://github.com/mangled15/modmapper). The rea
 - start making the wiki
 
 ## Current features
+**Notes**
 - editNote
 - editNotesInBetween
+
+**Lighting**
 - addLightEvent
 - editLightEvent
 - editLigtEventInBetween
 - getLightEvent
 - getLightEventInBetween
+
+**Helper functions**
 - randomInt
 - randomFloat
