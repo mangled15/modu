@@ -22,6 +22,12 @@ export * from './lighting/editLightEventInBetween.js'
 export * from './lighting/getLightEvent.js'
 export * from './lighting/getLightEventInBetween.js'
 
+// environment
+export * from './environment/editEnvironment.js'
+
+// tracks
+export * from './tracks/animateTrack.js'
+
 // writing
 export * from './writing/finalWrite.js'
 

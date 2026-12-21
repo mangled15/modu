@@ -46,5 +46,10 @@ export function readDifficulty() {
         return;
     }
 
+    json.customData ??= {}
+    json.customData.environment ??= []
+    json.customData.customEvents ??= []
+    json.customData.materials ??= []
+
     return json;
 }
